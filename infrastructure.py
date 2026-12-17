@@ -885,9 +885,9 @@ class test:
             for x in data:
                 if comment_expression.match(x):
                     if isFortran(self.path):
-                        re_search = str("(?<=!T" + str(test_no) + ":)(\w+|\W+)*")
+                        re_search = str(r"(?<=!T" + str(test_no) + r":)(\w+|\W+)*")
                     else:
-                        re_search = str("(?<=//T" + str(test_no) + ":)(\w+|\W+)*")
+                        re_search = str(r"(?<=//T" + str(test_no) + r":)(\w+|\W+)*")
                     pre_parse = re.search(re_search, x)
                     if not pre_parse is None:
                         tag_list = pre_parse.group(0).split(",")
